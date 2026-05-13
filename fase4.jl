@@ -2,43 +2,22 @@ function calcular_promedio(notas)
     return sum(notas) / length(notas)
 end
 
-cursos = Dic()
+# Estructura de datos:
+# Curso => lista de estudiantes
+# Cada estudiante es un diccionario
+cursos = Dict(
+    "Matemáticas" => [
+        Dict("nombre" => "Ana", "notas" => [80, 90, 85]),
+        Dict("nombre" => "Luis", "notas" => [60, 70, 65])
+    ],
+    "Programación" => [
+        Dict("nombre" => "Carlos", "notas" => [100, 95, 98]),
+        Dict("nombre" => "Marta", "notas" => [75, 80, 78])
+    ]
+)
 
-println("¿Cuántos cursos desea ingresar?")
-num_cursos = parse(Int, readline())
+println("Sistema de cursos: ")
 
-for i in 1:num_cursos
-    println("Ingrese el nombre del curso:")
-    nombre_curso = readline()
-
-    estudiantes = []
-
-    println("¿Cuántos estudiantes tiene el curso?")
-    num_estudiantes = parse(Int, readline())
-
-    for j in 1:num_estudiantes
-        println("\nNombre del estudiante:")
-        nombre = readline()
-
-        println("Ingrese las notas separadas por espacio:")
-        entrada = readline()
-        notas = parse.(Int, split(entrada))
-
-        
-        estudiante = Dic(
-            "nombre" => nombre,
-            "notas" => notas
-        )
-
-        push!(estudiantes, estudiante)
-    end
-
-    cursos[nombre_curso] = estudiantes
-end
-
-println("\nRESULTADOS\n")
-
-Procesar datos
 for (curso, estudiantes) in cursos
     println("Curso: ", curso)
 
@@ -56,12 +35,13 @@ for (curso, estudiantes) in cursos
         println("  Promedio: ", promedio)
 
         if promedio >= 70
-            println(" Estado: Aprobado\n")
+            println("  Estado: Aprobado\n")
         else
-            println(" Estado: Reprobado\n")
+            println("  Estado: Reprobado\n")
         end
     end
 
+    
     promedio_curso = suma_promedios / length(estudiantes)
-    println("Promedio del curso: ", promedio_curso)
+    println("Promedio del curso ", curso, ": ", promedio_curso)
 end
